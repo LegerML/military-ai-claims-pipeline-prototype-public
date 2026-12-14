@@ -1,0 +1,52 @@
+# Settings of the pipeline. Every run stores a copy of these settings.
+
+[search]
+terms_file = "config/search_terms_v1.txt"
+period_days = 90          # the last 3 months (GDELT's limit)
+channels = ["gdelt", "google_news"]
+
+[gdelt]
+# GDELT DOC 2.0 API. It searches only the last 3 months.
+max_records = 250         # the most GDELT returns for one query
+pause_seconds = 6         # GDELT asks for at most one request every 5 seconds
+retry_waits = [30, 60]    # seconds to wait after a "too many requests" answer, then try again
+stop_after_rate_limited = 3  # stop asking GDELT in this run after this many refused queries in a row
+
+[google_news]
+# Google News RSS search: not an official, documented service.
+window_days = 30          # it returns about 100 items per query, so the period is searched in slices
+pause_seconds = 2
+language = "en-US"
+country = "US"
+
+[resolve]
+# Turning Google News links into the publisher's own address.
+pause_seconds = 1             # between links, to keep the load on Google low
+stop_after_consent_pages = 3  # stop if Google shows its cookie-consent page this many times in a row
+wait_after_rate_limit = 60    # seconds to wait after Google answers "too many requests" (HTTP 429)
+
+[fetch]
+# Downloading each article and reading its text. robots.txt is followed; nothing is bypassed.
+parallel_sites = 8            # websites fetched at the same time (the pages of one site one by one)
+pause_seconds = 1             # between two pages of the same website
+timeout_seconds = 30
+min_words = 80                # less text than this: recorded as could_not_access (paywall, cookie page...)
+
+[check]
+# The LLM reads each fetched article: scope, systems, techniques, organisations.
+batch_size = 5                # articles per LLM call
+max_chars_per_article = 8000  # longer texts are cut (recorded in article_checks.text_cut)
+parallel_calls = 3            # LLM calls at the same time
+
+[organisations]
+# Listing organisation names in titles, with the LLM set in .env.
+batch_size = 40               # titles per LLM call
+
+[usaspending]
+# USAspending.gov, US federal awards, searched through its official API.
+pause_seconds = 0.5           # between requests
+
+[storage]
+database = "data/pipeline.sqlite"
+runs_dir = "data/runs"
+pages_dir = "data/pages"      # downloaded pages and their text, shared by all runs

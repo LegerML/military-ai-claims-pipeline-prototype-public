@@ -1,0 +1,3 @@
+# Packages for the pipeline. Everything else comes from the Python standard library.
+# A package is added only in the milestone that needs it.
+pytest==8.*        # tests; for development only

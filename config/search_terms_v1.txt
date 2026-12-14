@@ -1,0 +1,16 @@
+# Search terms, version 1 (14 December 2026).
+# One term per line, written as for a news search engine. Lines starting with # are ignored.
+# Never edit this file once a run has used it: make search_terms_v2.txt instead.
+# The pipeline adapts each term to each channel (for example GDELT needs brackets
+# around "a OR b"), and stores the exact query it sent.
+"humanoid robot" military
+"humanoid robot" army
+"humanoid robot" defense contract
+"humanoid robot" Pentagon
+"humanoid robot" battlefield
+"humanoid robot" soldier
+"humanoid robot" PLA
+"humanoid robot" procurement OR tender
+humanoid "armed forces"
+"bipedal robot" military
+"humanoid" xTechHumanoid
